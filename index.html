@@ -650,6 +650,12 @@
   .rows h3 { font-size: 15px; font-weight: 500; }
   .rows .sub { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
   /* education: degree on its own line under the school, smaller than the school name */
+  /* a row whose detail line spans the full width (under the dates) instead of wrapping early */
+  .rows .row.wide-sub { row-gap: 0; }
+  .rows .row.wide-sub > .sub { grid-column: 2 / -1; }
+  .nowrap { white-space: nowrap; }
+  @media (min-width: 861px) { .rows .row.wide-sub .dates { grid-column: 3; grid-row: 1; } }
+  @media (max-width: 860px) { .rows .row.wide-sub .dates { margin-top: 16px; } }  /* same space as the other rows' gap */
   .rows .degree { font-size: 13.5px; font-weight: 500; color: var(--text); opacity: .82; }
   /* multi-line row (AIARA): title line centered on the 40px logo, dates level with it */
   .rows h3.head-center { min-height: 40px; display: flex; align-items: center; }
@@ -1075,13 +1081,14 @@
       <div class="card rows">
         <!-- ✏️ 로고: 저장소에 logos/ 폴더를 만들어 아래 파일명으로 이미지를 올리면 자동 표시됩니다.
              이미지가 없는 동안에는 해당 칸이 빈 자리로만 유지됩니다 (정사각형 PNG 권장) -->
-        <div class="row">
+        <div class="row wide-sub">
           <img class="logo" src="logos/snu.png" alt="" onerror="this.classList.add('noimg')">
           <div>
             <h3>Seoul National University</h3>
             <p class="degree">M.S. in Industrial Engineering</p>
-            <p class="sub">Data Science &amp; Business Analytics (DSBA) Lab. (Advisor: <a href="https://dsba.snu.ac.kr/professor/">Prof. Pilsung Kang</a>)</p>
           </div>
+          <!-- lab line sits outside the title block so it can run under the dates column and stay on one line -->
+          <p class="sub">Data Science &amp; Business Analytics (DSBA) Lab. <span class="nowrap">(Advisor: <a href="https://dsba.snu.ac.kr/professor/">Prof. Pilsung Kang</a>)</span></p>
           <div class="dates">Mar 2025 — Present</div>
         </div>
         <div class="row">
