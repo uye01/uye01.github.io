@@ -170,7 +170,7 @@
   header.top .bar {
     max-width: 1260px;
     margin: 0 auto;
-    padding: 13px 28px;
+    padding: 13px 48px;     /* side padding matches .layout */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -245,10 +245,10 @@
     z-index: 1;               /* above the aurora layer */
     max-width: 1260px;
     margin: 0 auto;
-    padding: 36px 28px 0;     /* no bottom padding: the sticky sidebar may run to the page end */
+    padding: 36px 48px 0;     /* no bottom padding: the sticky sidebar may run to the page end */
     display: grid;
-    grid-template-columns: 250px 1fr;
-    gap: 56px;
+    grid-template-columns: 220px 1fr;   /* = photo / contact box width, so the gap below is the real gap */
+    gap: 44px;
     align-items: start;
   }
 
@@ -817,6 +817,7 @@
     aside > div:nth-child(2) > .contact { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
   }
   @media (max-width: 860px) {
+    .layout { padding-left: 28px; padding-right: 28px; }   /* phones/tablets keep the narrower side margins */
     .rows .row { grid-template-columns: 40px 1fr; }
     .rows .row .dates { grid-column: 2; text-align: left; padding-top: 0; }
     /* two rows: brand + theme toggle, then a one-line nav that scrolls sideways */
