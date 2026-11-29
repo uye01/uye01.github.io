@@ -269,19 +269,44 @@
     width: 34px; height: 34px;
     flex-shrink: 0;
     border-radius: 999px;
+    padding: 0;
+    overflow: hidden;
     border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--muted);
+    background: none;
     cursor: pointer;
-    transition: color .18s ease, border-color .18s ease, transform .18s ease;
+    transition: border-color .3s ease, transform .18s ease, box-shadow .3s ease;
   }
-  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+  .theme-toggle:hover { border-color: #F2B544; transform: translateY(-1px); box-shadow: 0 0 14px rgba(255,190,70,.35); }
+  .theme-toggle:active { transform: scale(.92); }
   .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .theme-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .theme-toggle .ic-moon { fill: currentColor; stroke: none; }
-  .theme-toggle .ic-sun { display: none; }
-  :root[data-theme="dark"] .theme-toggle .ic-moon { display: none; }
-  :root[data-theme="dark"] .theme-toggle .ic-sun { display: block; }
+  /* sky toggle (light = day with the sun, dark = night with the moon).
+     sun and moon sit on one orbit pivoting below the button: switching themes turns the sky,
+     so the sun sets to the right while the moon rises from the left; the sky fades from day
+     blue to night navy, stars come out and the cloud drifts away.
+     hover: day -> the corona pulses and the cloud drifts / night -> stars twinkle and a meteor streaks by */
+  .theme-toggle .tt-sky { display: block; width: 100%; height: 100%; }
+  .tt-night, .tt-stars { opacity: 0; transition: opacity .7s ease; }
+  .tt-orbit { transform-box: view-box; transform-origin: 17px 40px; transition: transform .95s cubic-bezier(.55,-0.2,.3,1.25); }
+  .tt-cloud { transition: transform .8s ease, opacity .5s ease; }
+  .tt-corona { transform-box: fill-box; transform-origin: center; }
+  .tt-star { transform-box: fill-box; transform-origin: center; }
+  .tt-meteor { opacity: 0; }
+  .theme-toggle:hover .tt-corona { animation: tt-corona 1.8s ease-in-out infinite; }
+  .theme-toggle:hover .tt-cloud { transform: translateX(3px); }
+  @keyframes tt-corona { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.22); opacity: 1; } }
+
+  :root[data-theme="dark"] .theme-toggle { border-color: #2B3766; }
+  :root[data-theme="dark"] .theme-toggle:hover { border-color: #C9D3FF; box-shadow: 0 0 14px rgba(170,190,255,.35); }
+  :root[data-theme="dark"] .tt-night,
+  :root[data-theme="dark"] .tt-stars { opacity: 1; }
+  :root[data-theme="dark"] .tt-orbit { transform: rotate(90deg); }
+  :root[data-theme="dark"] .tt-cloud { transform: translateX(-16px); opacity: 0; }
+  :root[data-theme="dark"] .theme-toggle:hover .tt-cloud { transform: translateX(-16px); }
+  :root[data-theme="dark"] .theme-toggle:hover .tt-corona { animation: none; }
+  :root[data-theme="dark"] .theme-toggle:hover .tt-star { animation: tt-twinkle 1.4s ease-in-out infinite; }
+  :root[data-theme="dark"] .theme-toggle:hover .tt-meteor { animation: tt-meteor 2.2s ease-in .15s infinite; }
+  @keyframes tt-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .2; transform: scale(.5); } }
+  @keyframes tt-meteor { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: 1; } 38% { opacity: 0; transform: translate(-22px, 14px); } 100% { opacity: 0; transform: translate(-22px, 14px); } }
 
   section { scroll-margin-top: 72px; }
 
@@ -894,6 +919,7 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     aside .spectrum, aside h1, .aurora::before, .aurora::after { animation: none !important; }
+    .theme-toggle svg, .theme-toggle svg * { transition: none !important; animation: none !important; }
     .fold, .rows .row.fold-center .dates { transition: none !important; }
     .rows .row, .rows .row::before,
     .pub, .pub::before, .chip, aside img.photo,
@@ -935,8 +961,37 @@
         <a href="#activities">Activities</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light / dark">
-        <svg class="ic-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="tt-sky" viewBox="0 0 34 34" aria-hidden="true">
+          <defs>
+            <linearGradient id="tt-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FCBFF"/><stop offset="1" stop-color="#FFF0C9"/></linearGradient>
+            <linearGradient id="tt-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060A20"/><stop offset="1" stop-color="#22306A"/></linearGradient>
+            <radialGradient id="tt-sun" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#FFFCE6"/><stop offset=".4" stop-color="#FFD84A"/><stop offset=".85" stop-color="#F7A21E"/><stop offset="1" stop-color="#E9860F"/></radialGradient>
+            <radialGradient id="tt-glow"><stop offset="0" stop-color="#FFE48A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFC94A" stop-opacity=".45"/><stop offset="1" stop-color="#FFC94A" stop-opacity="0"/></radialGradient>
+            <radialGradient id="tt-moon" cx=".36" cy=".64" r=".7"><stop offset="0" stop-color="#FCFBF5"/><stop offset=".65" stop-color="#DEDACF"/><stop offset="1" stop-color="#AFAA9C"/></radialGradient>
+            <radialGradient id="tt-mglow"><stop offset="0" stop-color="#DCE4FF" stop-opacity=".45"/><stop offset="1" stop-color="#DCE4FF" stop-opacity="0"/></radialGradient>
+            <linearGradient id="tt-trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="34" height="34" fill="url(#tt-day)"/>
+          <rect class="tt-night" width="34" height="34" fill="url(#tt-night)"/>
+          <g class="tt-stars" fill="#fff"><circle class="tt-star" cx="6" cy="7" r="0.7" style="animation-delay:0s"/><circle class="tt-star" cx="27.5" cy="6" r="0.55" style="animation-delay:0.3s"/><circle class="tt-star" cx="12" cy="4" r="0.45" style="animation-delay:0.6s"/><circle class="tt-star" cx="29" cy="15" r="0.5" style="animation-delay:0.9s"/><circle class="tt-star" cx="5" cy="17" r="0.45" style="animation-delay:1.2s"/><circle class="tt-star" cx="21" cy="3" r="0.4" style="animation-delay:0.45s"/></g>
+          <g class="tt-meteor"><line x1="27" y1="5" x2="33" y2="1.4" stroke="url(#tt-trail)" stroke-width=".9" stroke-linecap="round"/><circle cx="27" cy="5" r=".7" fill="#fff"/></g>
+          <g class="tt-orbit">
+            <circle class="tt-corona" cx="17" cy="17" r="13" fill="url(#tt-glow)"/>
+            <circle cx="17" cy="17" r="7.2" fill="url(#tt-sun)"/>
+            <circle cx="-6" cy="40" r="12" fill="url(#tt-mglow)"/>
+            <circle cx="-6" cy="40" r="7" fill="url(#tt-moon)"/>
+            <g fill="#9E9989" opacity=".55">
+              <ellipse cx="-8.4" cy="37.6" rx="2.1" ry="1.6"/>
+              <ellipse cx="-3.6" cy="38.8" rx="1.3" ry="1.1"/>
+              <ellipse cx="-5.2" cy="42.6" rx="1.8" ry="1.3"/>
+              <circle cx="-9" cy="42" r=".8"/>
+              <circle cx="-2.8" cy="42.6" r=".6"/>
+            </g>
+          </g>
+          <g class="tt-cloud" fill="#fff" opacity=".95">
+            <circle cx="7.5" cy="27.5" r="2.6"/><circle cx="10.6" cy="25.8" r="3.3"/><circle cx="13.8" cy="27.8" r="2.3"/><rect x="7.5" y="27.5" width="6.4" height="2.6" rx="1.3"/>
+          </g>
+        </svg>
       </button>
     </div>
   </div>
