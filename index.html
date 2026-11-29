@@ -179,7 +179,6 @@
   header.top .brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     font-family: var(--head);
     font-weight: 600;
     font-size: 16px;
@@ -187,13 +186,60 @@
     letter-spacing: -0.01em;
   }
   header.top .brand:hover { text-decoration: none; color: var(--accent); }
-  header.top .brand-mark {
-    width: 8px; height: 8px;
-    border-radius: 2px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    transform: rotate(-12deg);
+  header.top .brand-period { color: var(--accent); }
+
+  /* ---- brand hover: one of three animations, picked at random on every hover ---- */
+  header.top .brand { position: relative; }
+  .brand-name, header.top .brand-period { position: relative; display: inline-block; transition: opacity .35s ease, filter .35s ease, transform .4s ease, color .2s ease; }
+  .brand-name { perspective: 320px; }
+  .brand-name .ch { position: relative; display: inline-block; white-space: pre; }
+  .bfx-stone-b { fill: #17191F; }
+  .bfx-stone-w { fill: #FFFFFF; stroke: #8A8F99; stroke-width: .8; }
+  :root[data-theme="dark"] .bfx-cap .bfx-stone-b { stroke: rgba(255,255,255,.55); stroke-width: .8; }
+  .bfx-st { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  @keyframes bfx-drop { 0% { opacity: 0; transform: scale(1.7); } 100% { opacity: 1; transform: scale(1); } }
+
+  /* 2. capture: the full stop turns into a black stone, four white stones surround it, and it is taken */
+  .bfx-cap { position: absolute; left: calc(50% + 17px); top: 66%; width: 34px; height: 34px; transform: translate(-50%, -50%); pointer-events: none; }
+  .bfx-cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bfx-cap .bfx-ln { stroke: var(--faint); stroke-width: .8; opacity: 0; transition: opacity .3s ease; }
+  .brand[data-fx="capture"] .brand-period { color: transparent; }
+  .brand[data-fx="capture"] .bfx-cap .bfx-ln { opacity: .7; }
+  .brand[data-fx="capture"] .bfx-cap .bfx-w { animation: bfx-drop .28s cubic-bezier(.3,1.5,.5,1) both; }
+  .brand[data-fx="capture"] .bfx-cap .bfx-b { animation: bfx-taken 2s ease both; }
+  @keyframes bfx-taken { 0% { opacity: 0; transform: scale(.3); } 10%, 68% { opacity: 1; transform: scale(1); } 82%, 100% { opacity: 0; transform: scale(0); } }
+
+  /* 3. stones: every letter flips over into a black or white stone and back */
+  .brand-name .ch::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: .8em; height: .8em;
+    margin: -.4em 0 0 -.4em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #5A5F6B, #111318);
+    opacity: 0;
   }
-  header.top .brand-period { color: var(--accent); margin-left: -8px; }
+  .brand-name .ch.w::after { background: radial-gradient(circle at 35% 30%, #FFFFFF, #D5D8DE); box-shadow: inset 0 0 0 1px #8A8F99; }
+  .brand-name .ch.sp::after { display: none; }
+  .brand[data-fx="stones"] .ch:not(.sp) { animation: bfx-flip 1.5s ease-in-out both; animation-delay: calc(var(--i) * 55ms); }
+  .brand[data-fx="stones"] .ch:not(.sp)::after { animation: bfx-face 1.5s linear both; animation-delay: calc(var(--i) * 55ms); }
+  @keyframes bfx-flip {
+    0% { transform: rotateY(0); } 18% { transform: rotateY(90deg); } 36%, 64% { transform: rotateY(0); } 82% { transform: rotateY(90deg); } 100% { transform: rotateY(0); }
+    /* the letter itself is hidden while its stone is showing, so descenders (y) don't peek out */
+    0%, 17.9% { -webkit-text-fill-color: currentcolor; }
+    18%, 81.9% { -webkit-text-fill-color: transparent; }
+    82%, 100% { -webkit-text-fill-color: currentcolor; }
+  }
+  @keyframes bfx-face { 0%, 17.9% { opacity: 0; } 18%, 81.9% { opacity: 1; } 82%, 100% { opacity: 0; } }
+
+  /* 4. diffusion: letters scatter into noise and are denoised back into the name */
+  .brand[data-fx="diffuse"] .brand-name .ch { animation: bfx-diffuse 1.5s cubic-bezier(.45,0,.25,1) both; animation-delay: var(--dd, 0ms); }
+  @keyframes bfx-diffuse {
+    0% { transform: none; filter: none; opacity: 1; }
+    40%, 52% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); filter: blur(2.5px); opacity: .2; }
+    100% { transform: none; filter: none; opacity: 1; }
+  }
   header.top nav { position: relative; display: flex; gap: 22px; flex-wrap: wrap; }
   header.top nav a {
     position: relative;
@@ -878,7 +924,7 @@
 <!-- ================= TOP NAV ================= -->
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true"></span>Hankyeol Kim<span class="brand-period">.</span></a>
+    <a class="brand" href="#about"><span class="brand-name">Hankyeol Kim</span><span class="brand-period">.</span></a>
     <div class="bar-right">
       <nav>
         <a href="#about">About</a>
@@ -1379,6 +1425,64 @@
     photo.addEventListener('load', queueFit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
     queueFit();
+  }
+
+  /* ---- brand hover: a different Go-themed animation on every hover ---- */
+  var brand = document.querySelector('header.top .brand');
+  if (brand && !reduce) {
+    var nameEl = brand.querySelector('.brand-name'), periodEl = brand.querySelector('.brand-period');
+    var chars = [], stoneIdx = 0;
+    nameEl.textContent.split('').forEach(function (c, i) {
+      var s = document.createElement('span');
+      s.className = 'ch' + (c === ' ' ? ' sp' : (stoneIdx++ % 2 ? ' w' : ''));
+      s.style.setProperty('--i', i);
+      s.textContent = c;
+      chars.push(s);
+    });
+    nameEl.textContent = '';
+    chars.forEach(function (s) { nameEl.appendChild(s); });
+
+    // 2. capture around the full stop
+    var cap = document.createElement('span');
+    cap.className = 'bfx-cap';
+    cap.setAttribute('aria-hidden', 'true');
+    cap.innerHTML = '<svg viewBox="0 0 36 36"><path class="bfx-ln" d="M3 18h30M18 3v30"/>' +
+      '<circle class="bfx-st bfx-b bfx-stone-b" cx="18" cy="18" r="5.4"/>' +
+      [[18, 6], [30, 18], [18, 30], [6, 18]].map(function (q, k) {
+        return '<circle class="bfx-st bfx-w bfx-stone-w" cx="' + q[0] + '" cy="' + q[1] + '" r="5.4" style="animation-delay:' + (0.35 + k * 0.25).toFixed(2) + 's"/>';
+      }).join('') + '</svg>';
+    periodEl.appendChild(cap);
+
+    var effects = ['capture', 'stones', 'diffuse'], lastFx = null, fxTimer = null;
+    var playFx = function () {
+      var pool = effects.filter(function (e) { return e !== lastFx; });
+      var fx = pool[Math.floor(Math.random() * pool.length)];
+      lastFx = fx;
+      if (fx === 'diffuse') {
+        chars.forEach(function (s) {
+          s.style.setProperty('--dx', (Math.random() * 28 - 14).toFixed(1) + 'px');
+          s.style.setProperty('--dy', (Math.random() * 20 - 10).toFixed(1) + 'px');
+          s.style.setProperty('--r', (Math.random() * 80 - 40).toFixed(0) + 'deg');
+          s.style.setProperty('--dd', (Math.random() * 120).toFixed(0) + 'ms');
+        });
+      }
+      brand.removeAttribute('data-fx');
+      void brand.offsetWidth;                         // restart the CSS animations
+      brand.setAttribute('data-fx', fx);
+      clearTimeout(fxTimer);
+      if (fx === 'stones' || fx === 'diffuse') {      // these finish on their own, even if the cursor leaves
+        fxTimer = setTimeout(function () { if (brand.getAttribute('data-fx') === fx) brand.removeAttribute('data-fx'); },
+                             1500 + chars.length * 55 + 150);
+      }
+    };
+    var stopFx = function () {
+      var fx = brand.getAttribute('data-fx');
+      if (fx === 'capture') brand.removeAttribute('data-fx');
+    };
+    brand.addEventListener('mouseenter', playFx);
+    brand.addEventListener('mouseleave', stopFx);
+    brand.addEventListener('focus', playFx);
+    brand.addEventListener('blur', stopFx);
   }
 
   /* ---- footer year ---- */
