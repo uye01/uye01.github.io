@@ -255,8 +255,9 @@
   /* ================= SIDEBAR ================= */
   /* sticks exactly where it already sits (61px header + 36px layout padding), so it never shifts on scroll */
   aside { position: sticky; top: 97px; }
+  aside.no-stick { position: static; }  /* set by JS only when even a shrunken photo can't fit the screen */
   aside img.photo {
-    width: 100%;
+    width: auto;              /* auto + max-* keeps the 2:3 ratio when JS caps the height on short screens */
     max-width: 220px;
     height: auto;
     border-radius: 12px;
@@ -800,12 +801,22 @@
   .reveal.in { opacity: 1; transform: none; }
 
   /* ================= RESPONSIVE ================= */
-  @media (max-width: 860px) {
+  /* narrow OR short window: the profile becomes a strip above the content (photo left, details right) */
+  @media (max-width: 860px), (max-height: 700px) {
     .layout { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; }
     aside { position: static; display: grid; grid-template-columns: 128px 1fr; gap: 22px; align-items: center; }
     aside img.photo { max-width: 128px; }
     aside h1 { margin-top: 0; }
     aside .contact { margin-top: 14px; max-width: 280px; }
+  }
+  /* short but wide: room for the contact box as a third column beside name and role */
+  @media (min-width: 861px) and (max-height: 700px) {
+    aside { gap: 28px; }
+    aside > div:nth-child(2) { display: grid; grid-template-columns: auto 260px; column-gap: 56px; align-items: center; justify-content: start; }
+    aside > div:nth-child(2) > :not(.contact) { grid-column: 1; }
+    aside > div:nth-child(2) > .contact { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  }
+  @media (max-width: 860px) {
     .rows .row { grid-template-columns: 40px 1fr; }
     .rows .row .dates { grid-column: 2; text-align: left; padding-top: 0; }
     /* two rows: brand + theme toggle, then a one-line nav that scrolls sideways */
@@ -1344,6 +1355,29 @@
         navigator.clipboard.writeText(text).then(copied, function () { if (copyFallback(text)) copied(); });
       } else if (copyFallback(text)) copied();
     });
+  }
+
+  /* ---- sidebar fits the window: shrink the photo on short screens so the whole profile stays visible ---- */
+  var side = document.querySelector('aside'), photo = side && side.querySelector('img.photo');
+  if (photo) {
+    var wide = window.matchMedia('(min-width: 861px) and (min-height: 701px)'), fitRaf = null;  // the sticky-sidebar layout
+    var fitSide = function () {
+      fitRaf = null;
+      photo.style.maxHeight = '';
+      side.classList.remove('no-stick');
+      if (!wide.matches) return;                       // stacked layout: sidebar scrolls with the page
+      var over = function () { return parseFloat(getComputedStyle(side).top) + side.offsetHeight + 20 - window.innerHeight; };
+      var o = over();
+      if (o <= 0) return;
+      photo.style.maxHeight = Math.max(180, photo.offsetHeight - o) + 'px';
+      if (over() > 0) side.classList.add('no-stick');  // very short window: let it scroll instead of clipping
+    };
+    var queueFit = function () { if (!fitRaf) fitRaf = requestAnimationFrame(fitSide); };
+    window.addEventListener('resize', queueFit);
+    window.addEventListener('load', queueFit);
+    photo.addEventListener('load', queueFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+    queueFit();
   }
 
   /* ---- footer year ---- */
