@@ -188,58 +188,38 @@
   header.top .brand:hover { text-decoration: none; color: var(--accent); }
   header.top .brand-period { color: var(--accent); }
 
-  /* ---- brand hover: one of three animations, picked at random on every hover ---- */
+  /* ---- brand hover: a little robot rolls in next to the name, waves and blinks ---- */
   header.top .brand { position: relative; }
-  .brand-name, header.top .brand-period { position: relative; display: inline-block; transition: opacity .35s ease, filter .35s ease, transform .4s ease, color .2s ease; }
-  .brand-name { perspective: 320px; }
-  .brand-name .ch { position: relative; display: inline-block; white-space: pre; }
-  .bfx-stone-b { fill: #17191F; }
-  .bfx-stone-w { fill: #FFFFFF; stroke: #8A8F99; stroke-width: .8; }
-  :root[data-theme="dark"] .bfx-cap .bfx-stone-b { stroke: rgba(255,255,255,.55); stroke-width: .8; }
-  .bfx-st { opacity: 0; transform-box: fill-box; transform-origin: center; }
-  @keyframes bfx-drop { 0% { opacity: 0; transform: scale(1.7); } 100% { opacity: 1; transform: scale(1); } }
-
-  /* 2. capture: the full stop turns into a black stone, four white stones surround it, and it is taken */
-  .bfx-cap { position: absolute; left: calc(50% + 17px); top: 66%; width: 34px; height: 34px; transform: translate(-50%, -50%); pointer-events: none; }
-  .bfx-cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .bfx-cap .bfx-ln { stroke: var(--faint); stroke-width: .8; opacity: 0; transition: opacity .3s ease; }
-  .brand[data-fx="capture"] .brand-period { color: transparent; }
-  .brand[data-fx="capture"] .bfx-cap .bfx-ln { opacity: .7; }
-  .brand[data-fx="capture"] .bfx-cap .bfx-w { animation: bfx-drop .28s cubic-bezier(.3,1.5,.5,1) both; }
-  .brand[data-fx="capture"] .bfx-cap .bfx-b { animation: bfx-taken 2s ease both; }
-  @keyframes bfx-taken { 0% { opacity: 0; transform: scale(.3); } 10%, 68% { opacity: 1; transform: scale(1); } 82%, 100% { opacity: 0; transform: scale(0); } }
-
-  /* 3. stones: every letter flips over into a black or white stone and back */
-  .brand-name .ch::after {
-    content: "";
+  .bot {
     position: absolute;
-    left: 50%; top: 50%;
-    width: .8em; height: .8em;
-    margin: -.4em 0 0 -.4em;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #5A5F6B, #111318);
+    left: 100%; bottom: -4px;
+    margin-left: 7px;
+    width: 24px; height: 28px;
     opacity: 0;
+    transform: translateX(30px);
+    transition: opacity .3s ease, transform .7s cubic-bezier(.25,.8,.3,1);
+    pointer-events: none;
   }
-  .brand-name .ch.w::after { background: radial-gradient(circle at 35% 30%, #FFFFFF, #D5D8DE); box-shadow: inset 0 0 0 1px #8A8F99; }
-  .brand-name .ch.sp::after { display: none; }
-  .brand[data-fx="stones"] .ch:not(.sp) { animation: bfx-flip 1.5s ease-in-out both; animation-delay: calc(var(--i) * 55ms); }
-  .brand[data-fx="stones"] .ch:not(.sp)::after { animation: bfx-face 1.5s linear both; animation-delay: calc(var(--i) * 55ms); }
-  @keyframes bfx-flip {
-    0% { transform: rotateY(0); } 18% { transform: rotateY(90deg); } 36%, 64% { transform: rotateY(0); } 82% { transform: rotateY(90deg); } 100% { transform: rotateY(0); }
-    /* the letter itself is hidden while its stone is showing, so descenders (y) don't peek out */
-    0%, 17.9% { -webkit-text-fill-color: currentcolor; }
-    18%, 81.9% { -webkit-text-fill-color: transparent; }
-    82%, 100% { -webkit-text-fill-color: currentcolor; }
-  }
-  @keyframes bfx-face { 0%, 17.9% { opacity: 0; } 18%, 81.9% { opacity: 1; } 82%, 100% { opacity: 0; } }
-
-  /* 4. diffusion: letters scatter into noise and are denoised back into the name */
-  .brand[data-fx="diffuse"] .brand-name .ch { animation: bfx-diffuse 1.5s cubic-bezier(.45,0,.25,1) both; animation-delay: var(--dd, 0ms); }
-  @keyframes bfx-diffuse {
-    0% { transform: none; filter: none; opacity: 1; }
-    40%, 52% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); filter: blur(2.5px); opacity: .2; }
-    100% { transform: none; filter: none; opacity: 1; }
-  }
+  .bot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bot .bot-shell { fill: #E8ECF4; stroke: #6B7487; stroke-width: 1; }
+  .bot .bot-line { stroke: #6B7487; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+  :root[data-theme="dark"] .bot .bot-shell { fill: #CDD5E8; stroke: #8D97AE; }
+  :root[data-theme="dark"] .bot .bot-line { stroke: #8D97AE; }
+  .bot .bot-wheel, .bot .bot-eye { transform-box: fill-box; transform-origin: center; }
+  .bot .bot-arm { transform-box: view-box; transform-origin: 19.5px 21px; transform: rotate(62deg); }
+  .bot .bot-head { transform-box: view-box; }
+  .brand:hover .bot, .brand:focus-visible .bot { opacity: 1; transform: none; }
+  .brand:hover .bot-wheel, .brand:focus-visible .bot-wheel { animation: bot-roll .7s cubic-bezier(.25,.8,.3,1) both; }
+  .brand:hover .bot-head, .brand:focus-visible .bot-head { animation: bot-bob .35s ease-out .62s both; }
+  .brand:hover .bot-arm, .brand:focus-visible .bot-arm { animation: bot-wave 1.9s ease-in-out .7s both; }
+  .brand:hover .bot-eye, .brand:focus-visible .bot-eye { animation: bot-blink 2.8s ease-in-out .9s infinite; }
+  .brand:hover .bot-ant, .brand:focus-visible .bot-ant { animation: bot-ant 1.1s steps(1) infinite; }
+  .bot .bot-ant { fill: #2C46C7; }
+  @keyframes bot-roll { from { transform: rotate(540deg); } to { transform: rotate(0); } }   /* rolling left = turning counter-clockwise */
+  @keyframes bot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+  @keyframes bot-wave { 0% { transform: rotate(62deg); } 18%, 50%, 82% { transform: rotate(-12deg); } 34%, 66% { transform: rotate(18deg); } 100% { transform: rotate(62deg); } }
+  @keyframes bot-blink { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+  @keyframes bot-ant { 0%, 100% { fill: #2C46C7; } 50% { fill: #3FBBD8; } }
   header.top nav { position: relative; display: flex; gap: 22px; flex-wrap: wrap; }
   header.top nav a {
     position: relative;
@@ -276,7 +256,7 @@
     cursor: pointer;
     transition: border-color .3s ease, transform .18s ease, box-shadow .3s ease;
   }
-  .theme-toggle:hover { border-color: #F2B544; transform: translateY(-1px); box-shadow: 0 0 14px rgba(255,190,70,.35); }
+  .theme-toggle:hover { border-color: var(--faint); transform: translateY(-1px); }
   .theme-toggle:active { transform: scale(.92); }
   .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* sky toggle (light = day with the sun, dark = night with the moon).
@@ -286,27 +266,26 @@
      hover: day -> the corona pulses and the cloud drifts / night -> stars twinkle and a meteor streaks by */
   .theme-toggle .tt-sky { display: block; width: 100%; height: 100%; }
   .tt-night, .tt-stars { opacity: 0; transition: opacity .7s ease; }
-  .tt-orbit { transform-box: view-box; transform-origin: 17px 40px; transition: transform .95s cubic-bezier(.55,-0.2,.3,1.25); }
+  .tt-orbit { transform-box: view-box; transform-origin: 17px 40px; transition: transform .9s cubic-bezier(.45,0,.25,1); }
   .tt-cloud { transition: transform .8s ease, opacity .5s ease; }
   .tt-corona { transform-box: fill-box; transform-origin: center; }
   .tt-star { transform-box: fill-box; transform-origin: center; }
   .tt-meteor { opacity: 0; }
-  .theme-toggle:hover .tt-corona { animation: tt-corona 1.8s ease-in-out infinite; }
+  .theme-toggle:hover .tt-corona { animation: tt-corona 3s ease-in-out infinite; }
   .theme-toggle:hover .tt-cloud { transform: translateX(3px); }
-  @keyframes tt-corona { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.22); opacity: 1; } }
+  @keyframes tt-corona { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.08); opacity: 1; } }
 
-  :root[data-theme="dark"] .theme-toggle { border-color: #2B3766; }
-  :root[data-theme="dark"] .theme-toggle:hover { border-color: #C9D3FF; box-shadow: 0 0 14px rgba(170,190,255,.35); }
+  :root[data-theme="dark"] .theme-toggle:hover { border-color: var(--faint); }
   :root[data-theme="dark"] .tt-night,
   :root[data-theme="dark"] .tt-stars { opacity: 1; }
   :root[data-theme="dark"] .tt-orbit { transform: rotate(90deg); }
   :root[data-theme="dark"] .tt-cloud { transform: translateX(-16px); opacity: 0; }
   :root[data-theme="dark"] .theme-toggle:hover .tt-cloud { transform: translateX(-16px); }
   :root[data-theme="dark"] .theme-toggle:hover .tt-corona { animation: none; }
-  :root[data-theme="dark"] .theme-toggle:hover .tt-star { animation: tt-twinkle 1.4s ease-in-out infinite; }
-  :root[data-theme="dark"] .theme-toggle:hover .tt-meteor { animation: tt-meteor 2.2s ease-in .15s infinite; }
-  @keyframes tt-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .2; transform: scale(.5); } }
-  @keyframes tt-meteor { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: 1; } 38% { opacity: 0; transform: translate(-22px, 14px); } 100% { opacity: 0; transform: translate(-22px, 14px); } }
+  :root[data-theme="dark"] .theme-toggle:hover .tt-star { animation: tt-twinkle 2.4s ease-in-out infinite; }
+  :root[data-theme="dark"] .theme-toggle:hover .tt-meteor { animation: tt-meteor 3.6s ease-in .3s infinite; }
+  @keyframes tt-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
+  @keyframes tt-meteor { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .7; } 30% { opacity: 0; transform: translate(-22px, 14px); } 100% { opacity: 0; transform: translate(-22px, 14px); } }
 
   section { scroll-margin-top: 72px; }
 
@@ -925,6 +904,7 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     aside .spectrum, aside h1, .aurora::before, .aurora::after { animation: none !important; }
+    .bot, .bot * { transition: none !important; animation: none !important; }
     .theme-toggle svg, .theme-toggle svg * { transition: none !important; animation: none !important; }
     .fold, .rows .row.fold-center .dates { transition: none !important; }
     .rows .row, .rows .row::before,
@@ -956,7 +936,23 @@
 <!-- ================= TOP NAV ================= -->
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#about"><span class="brand-name">Hankyeol Kim</span><span class="brand-period">.</span></a>
+    <a class="brand" href="#top" aria-label="Hankyeol Kim, back to the top">Hankyeol Kim<span class="brand-period">.</span><span class="bot" aria-hidden="true"><svg viewBox="0 0 28 32">
+      <g class="bot-head">
+        <line class="bot-line" x1="14" y1="6" x2="14" y2="3.4" style="stroke-width:1.1"/>
+        <circle class="bot-ant" cx="14" cy="2.6" r="1.7"/>
+        <rect class="bot-shell" x="5" y="6" width="18" height="12" rx="4"/>
+        <rect x="7.3" y="8.3" width="13.4" height="7.4" rx="2.6" fill="#263043"/>
+        <ellipse class="bot-eye" cx="11.2" cy="12" rx="1.3" ry="1.7" fill="#6FE3F5"/>
+        <ellipse class="bot-eye" cx="16.8" cy="12" rx="1.3" ry="1.7" fill="#6FE3F5"/>
+        <circle cx="9.1" cy="14.4" r=".75" fill="#F7A8B8"/><circle cx="18.9" cy="14.4" r=".75" fill="#F7A8B8"/>
+      </g>
+      <path class="bot-line" d="M8.5 21 5.6 24.4"/>
+      <g class="bot-arm"><path class="bot-line" d="M19.5 21 23 17.2"/><circle class="bot-shell" cx="23.3" cy="16.8" r="1.2"/></g>
+      <rect class="bot-shell" x="8.5" y="19" width="11" height="7.5" rx="2.4"/>
+      <circle cx="14" cy="22.7" r="1.1" fill="#F2B544"/>
+      <g class="bot-wheel"><circle cx="11" cy="28.6" r="2.6" fill="#5B6475"/><path d="M11 26.6v4M9 28.6h4" stroke="#C9D0DC" stroke-width=".7"/></g>
+      <g class="bot-wheel"><circle cx="17" cy="28.6" r="2.6" fill="#5B6475"/><path d="M17 26.6v4M15 28.6h4" stroke="#C9D0DC" stroke-width=".7"/></g>
+    </svg></span></a>
     <div class="bar-right">
       <nav>
         <a href="#about">About</a>
@@ -966,27 +962,27 @@
         <a href="#projects">Projects</a>
         <a href="#activities">Activities</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light / dark">
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Light mode">
         <svg class="tt-sky" viewBox="0 0 34 34" aria-hidden="true">
           <defs>
-            <linearGradient id="tt-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FCBFF"/><stop offset="1" stop-color="#FFF0C9"/></linearGradient>
-            <linearGradient id="tt-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060A20"/><stop offset="1" stop-color="#22306A"/></linearGradient>
-            <radialGradient id="tt-sun" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#FFFCE6"/><stop offset=".4" stop-color="#FFD84A"/><stop offset=".85" stop-color="#F7A21E"/><stop offset="1" stop-color="#E9860F"/></radialGradient>
-            <radialGradient id="tt-glow"><stop offset="0" stop-color="#FFE48A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFC94A" stop-opacity=".45"/><stop offset="1" stop-color="#FFC94A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="tt-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0EE"/><stop offset="1" stop-color="#F4EFE3"/></linearGradient>
+            <linearGradient id="tt-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11162A"/><stop offset="1" stop-color="#262E4B"/></linearGradient>
+            <radialGradient id="tt-sun" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".45" stop-color="#F3D27E"/><stop offset=".85" stop-color="#E4AE62"/><stop offset="1" stop-color="#D79B50"/></radialGradient>
+            <radialGradient id="tt-glow"><stop offset="0" stop-color="#F8DE9A" stop-opacity=".6"/><stop offset=".45" stop-color="#F1CB7A" stop-opacity=".22"/><stop offset="1" stop-color="#F1CB7A" stop-opacity="0"/></radialGradient>
             <radialGradient id="tt-moon" cx=".36" cy=".64" r=".7"><stop offset="0" stop-color="#FCFBF5"/><stop offset=".65" stop-color="#DEDACF"/><stop offset="1" stop-color="#AFAA9C"/></radialGradient>
-            <radialGradient id="tt-mglow"><stop offset="0" stop-color="#DCE4FF" stop-opacity=".45"/><stop offset="1" stop-color="#DCE4FF" stop-opacity="0"/></radialGradient>
+            <radialGradient id="tt-mglow"><stop offset="0" stop-color="#DCE4FF" stop-opacity=".22"/><stop offset="1" stop-color="#DCE4FF" stop-opacity="0"/></radialGradient>
             <linearGradient id="tt-trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           </defs>
           <rect width="34" height="34" fill="url(#tt-day)"/>
           <rect class="tt-night" width="34" height="34" fill="url(#tt-night)"/>
-          <g class="tt-stars" fill="#fff"><circle class="tt-star" cx="6" cy="7" r="0.7" style="animation-delay:0s"/><circle class="tt-star" cx="27.5" cy="6" r="0.55" style="animation-delay:0.3s"/><circle class="tt-star" cx="12" cy="4" r="0.45" style="animation-delay:0.6s"/><circle class="tt-star" cx="29" cy="15" r="0.5" style="animation-delay:0.9s"/><circle class="tt-star" cx="5" cy="17" r="0.45" style="animation-delay:1.2s"/><circle class="tt-star" cx="21" cy="3" r="0.4" style="animation-delay:0.45s"/></g>
+          <g class="tt-stars" fill="#E6EAF5" opacity=".75"><circle class="tt-star" cx="6" cy="7" r="0.7" style="animation-delay:0s"/><circle class="tt-star" cx="27.5" cy="6" r="0.55" style="animation-delay:0.3s"/><circle class="tt-star" cx="12" cy="4" r="0.45" style="animation-delay:0.6s"/><circle class="tt-star" cx="29" cy="15" r="0.5" style="animation-delay:0.9s"/><circle class="tt-star" cx="5" cy="17" r="0.45" style="animation-delay:1.2s"/><circle class="tt-star" cx="21" cy="3" r="0.4" style="animation-delay:0.45s"/></g>
           <g class="tt-meteor"><line x1="27" y1="5" x2="33" y2="1.4" stroke="url(#tt-trail)" stroke-width=".9" stroke-linecap="round"/><circle cx="27" cy="5" r=".7" fill="#fff"/></g>
           <g class="tt-orbit">
             <circle class="tt-corona" cx="17" cy="17" r="13" fill="url(#tt-glow)"/>
             <circle cx="17" cy="17" r="7.2" fill="url(#tt-sun)"/>
             <circle cx="-6" cy="40" r="12" fill="url(#tt-mglow)"/>
             <circle cx="-6" cy="40" r="7" fill="url(#tt-moon)"/>
-            <g fill="#9E9989" opacity=".55">
+            <g fill="#9E9989" opacity=".4">
               <ellipse cx="-8.4" cy="37.6" rx="2.1" ry="1.6"/>
               <ellipse cx="-3.6" cy="38.8" rx="1.3" ry="1.1"/>
               <ellipse cx="-5.2" cy="42.6" rx="1.8" ry="1.3"/>
@@ -994,7 +990,7 @@
               <circle cx="-2.8" cy="42.6" r=".6"/>
             </g>
           </g>
-          <g class="tt-cloud" fill="#fff" opacity=".95">
+          <g class="tt-cloud" fill="#fff" opacity=".75">
             <circle cx="7.5" cy="27.5" r="2.6"/><circle cx="10.6" cy="25.8" r="3.3"/><circle cx="13.8" cy="27.8" r="2.3"/><rect x="7.5" y="27.5" width="6.4" height="2.6" rx="1.3"/>
           </g>
         </svg>
@@ -1419,6 +1415,7 @@
   function syncTheme() {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title = dark ? 'Dark mode' : 'Light mode';   // hover tooltip names the current mode
     if (themeMeta) themeMeta.content = dark ? '#0C0E14' : '#FBFBF9';
   }
   if (toggle) {
@@ -1489,62 +1486,14 @@
     queueFit();
   }
 
-  /* ---- brand hover: a different Go-themed animation on every hover ---- */
+  /* ---- name in the header: back to the very top of the page ---- */
   var brand = document.querySelector('header.top .brand');
-  if (brand && !reduce) {
-    var nameEl = brand.querySelector('.brand-name'), periodEl = brand.querySelector('.brand-period');
-    var chars = [], stoneIdx = 0;
-    nameEl.textContent.split('').forEach(function (c, i) {
-      var s = document.createElement('span');
-      s.className = 'ch' + (c === ' ' ? ' sp' : (stoneIdx++ % 2 ? ' w' : ''));
-      s.style.setProperty('--i', i);
-      s.textContent = c;
-      chars.push(s);
+  if (brand) {
+    brand.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     });
-    nameEl.textContent = '';
-    chars.forEach(function (s) { nameEl.appendChild(s); });
-
-    // 2. capture around the full stop
-    var cap = document.createElement('span');
-    cap.className = 'bfx-cap';
-    cap.setAttribute('aria-hidden', 'true');
-    cap.innerHTML = '<svg viewBox="0 0 36 36"><path class="bfx-ln" d="M3 18h30M18 3v30"/>' +
-      '<circle class="bfx-st bfx-b bfx-stone-b" cx="18" cy="18" r="5.4"/>' +
-      [[18, 6], [30, 18], [18, 30], [6, 18]].map(function (q, k) {
-        return '<circle class="bfx-st bfx-w bfx-stone-w" cx="' + q[0] + '" cy="' + q[1] + '" r="5.4" style="animation-delay:' + (0.35 + k * 0.25).toFixed(2) + 's"/>';
-      }).join('') + '</svg>';
-    periodEl.appendChild(cap);
-
-    var effects = ['capture', 'stones', 'diffuse'], lastFx = null, fxTimer = null;
-    var playFx = function () {
-      var pool = effects.filter(function (e) { return e !== lastFx; });
-      var fx = pool[Math.floor(Math.random() * pool.length)];
-      lastFx = fx;
-      if (fx === 'diffuse') {
-        chars.forEach(function (s) {
-          s.style.setProperty('--dx', (Math.random() * 28 - 14).toFixed(1) + 'px');
-          s.style.setProperty('--dy', (Math.random() * 20 - 10).toFixed(1) + 'px');
-          s.style.setProperty('--r', (Math.random() * 80 - 40).toFixed(0) + 'deg');
-          s.style.setProperty('--dd', (Math.random() * 120).toFixed(0) + 'ms');
-        });
-      }
-      brand.removeAttribute('data-fx');
-      void brand.offsetWidth;                         // restart the CSS animations
-      brand.setAttribute('data-fx', fx);
-      clearTimeout(fxTimer);
-      if (fx === 'stones' || fx === 'diffuse') {      // these finish on their own, even if the cursor leaves
-        fxTimer = setTimeout(function () { if (brand.getAttribute('data-fx') === fx) brand.removeAttribute('data-fx'); },
-                             1500 + chars.length * 55 + 150);
-      }
-    };
-    var stopFx = function () {
-      var fx = brand.getAttribute('data-fx');
-      if (fx === 'capture') brand.removeAttribute('data-fx');
-    };
-    brand.addEventListener('mouseenter', playFx);
-    brand.addEventListener('mouseleave', stopFx);
-    brand.addEventListener('focus', playFx);
-    brand.addEventListener('blur', stopFx);
   }
 
   /* ---- footer year ---- */
