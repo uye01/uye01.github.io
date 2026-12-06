@@ -818,6 +818,65 @@
   .lightbox img { display: block; width: 100%; height: auto; max-height: calc(100vh - 130px); object-fit: contain; }
   .lightbox p { margin-top: 12px; font-size: 12.5px; color: #5F6672; text-align: center; }
 
+  /* ---------- news pop-up (shown on every visit) ---------- */
+  .news-pop {
+    width: min(400px, calc(100vw - 32px));
+    max-width: none;
+    margin: auto;
+    padding: 30px 26px 22px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 24px 60px -20px rgba(15,20,40,.35);
+  }
+  .news-pop::backdrop { background: rgba(12,15,25,.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  .news-pop[open] { animation: np-in .4s cubic-bezier(.2,.8,.25,1) both; }
+  .news-pop[open]::backdrop { animation: np-fade .3s ease both; }
+  @keyframes np-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes np-fade { from { opacity: 0; } to { opacity: 1; } }
+  .news-pop .np-x {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 30px; height: 30px;
+    display: grid; place-items: center;
+    border: 0; border-radius: 50%;
+    background: none;
+    color: var(--faint);
+    font-size: 20px; line-height: 1;
+    cursor: pointer;
+  }
+  .news-pop .np-x:hover { background: var(--accent-tint); color: var(--text); }
+  .news-pop .np-badge {
+    width: 56px; height: 56px;
+    margin: 0 auto 14px;
+    display: grid; place-items: center;
+    border-radius: 16px;
+    background: var(--accent-tint);
+  }
+  .news-pop .np-badge svg { width: 26px; height: 34px; }
+  .news-pop .np-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .news-pop h2 { display: block; margin: 6px 0 0; text-align: center; font-family: var(--head); font-size: 22px; font-weight: 700; }
+  .news-pop:focus { outline: none; }   /* the card itself takes focus on open, so no ring flashes on the close button */
+  .news-pop .np-text { margin-top: 10px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .news-pop .np-text b { color: var(--text); font-weight: 500; }
+  .news-pop .np-actions { margin-top: 20px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .news-pop .np-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .news-pop .np-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .news-pop .np-btn.primary { border-color: transparent; background: var(--accent); color: #fff; }
+  .news-pop .np-btn.primary:hover { background: var(--accent); color: #fff; filter: brightness(1.08); }
+  .news-pop :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   footer {
     display: flex;
     justify-content: space-between;
@@ -905,6 +964,7 @@
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     aside .spectrum, aside h1, .aurora::before, .aurora::after { animation: none !important; }
     .bot, .bot * { transition: none !important; animation: none !important; }
+    .news-pop[open], .news-pop[open]::backdrop { animation: none !important; }
     .theme-toggle svg, .theme-toggle svg * { transition: none !important; animation: none !important; }
     .fold, .rows .row.fold-center .dates { transition: none !important; }
     .rows .row, .rows .row::before,
@@ -1350,6 +1410,22 @@
   </main>
 </div>
 
+<!-- ✏️ News pop-up: opens on every visit. Edit the text here; to retire it, delete this <dialog>. -->
+<dialog class="news-pop" id="news-pop" aria-labelledby="np-title" tabindex="-1">
+  <button class="np-x" type="button" aria-label="Close" data-close>&times;</button>
+  <div class="np-badge" aria-hidden="true">
+    <svg viewBox="0 0 24 32"><defs><linearGradient id="np-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FBBD8"/><stop offset="1" stop-color="#2C46C7"/></linearGradient></defs>
+      <path fill="url(#np-g)" d="M11.4 0h1.2v3.4h-1.2zM10.4 4h3.2l1 7.6H9.4zM8.2 11.8h7.6v1.4H8.2zM9.2 13.4h5.6l1.7 6.8H7.5zM5.8 20.4h12.4v1.5H5.8zM7 22.1h10l3.6 9.9h-3.8c-.9-3.4-2.7-5.2-4.8-5.2s-3.9 1.8-4.8 5.2H3.4z"/></svg>
+  </div>
+  <p class="np-eyebrow">NeurIPS 2026 · Paris · Dec 9–12</p>
+  <h2 id="np-title">See you in Paris!</h2>
+  <p class="np-text">I'll be attending <b>NeurIPS 2026</b> in Paris, where our paper <b>naPINN</b> appears at the <b>Sim2Science Workshop</b>. Feel free to reach out if you'd like to chat!</p>
+  <div class="np-actions">
+    <a class="np-btn primary" href="#publications" data-close>See the paper</a>
+    <button class="np-btn" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1493,6 +1569,26 @@
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+
+  /* ---- news pop-up: opens shortly after every page load ---- */
+  var pop = document.getElementById('news-pop');
+  if (pop && typeof pop.showModal === 'function') {
+    Array.prototype.slice.call(pop.querySelectorAll('[data-close]')).forEach(function (el) {
+      el.addEventListener('click', function () { pop.close(); });   // the paper link still scrolls after closing
+    });
+    pop.addEventListener('click', function (e) {                       // click on the backdrop (outside the card)
+      if (e.target !== pop) return;
+      var r = pop.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) pop.close();
+    });
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (pop.open) return;
+        pop.showModal();
+        pop.focus({ preventScroll: true });   // focus the card, not the close button, so no focus ring flashes
+      }, 600);
     });
   }
 
