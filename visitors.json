@@ -1,15 +1,20 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "countries": [
     {
       "id": "KR",
       "name": "South Korea",
-      "count": 445
+      "count": 449
     },
     {
       "id": "US",
       "name": "United States",
       "count": 32
+    },
+    {
+      "id": "DE",
+      "name": "Germany",
+      "count": 4
     },
     {
       "id": "JP",
