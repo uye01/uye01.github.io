@@ -1,20 +1,25 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-13",
   "countries": [
     {
       "id": "KR",
       "name": "South Korea",
-      "count": 459
+      "count": 472
     },
     {
       "id": "US",
       "name": "United States",
-      "count": 32
+      "count": 33
     },
     {
       "id": "DE",
       "name": "Germany",
       "count": 8
+    },
+    {
+      "id": "FR",
+      "name": "France",
+      "count": 5
     },
     {
       "id": "JP",
@@ -25,6 +30,11 @@
       "id": "TW",
       "name": "Taiwan",
       "count": 2
+    },
+    {
+      "id": "AU",
+      "name": "Australia",
+      "count": 1
     },
     {
       "id": "BR",
@@ -39,11 +49,6 @@
     {
       "id": "DO",
       "name": "Dominican Republic",
-      "count": 1
-    },
-    {
-      "id": "FR",
-      "name": "France",
       "count": 1
     },
     {
