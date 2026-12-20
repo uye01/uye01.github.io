@@ -566,15 +566,6 @@
     background: var(--bg);
     color: var(--muted);
   }
-  .chip .k {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .06em;
-    color: var(--accent);
-  }
-  .chip.past { opacity: .82; }
-  .chip .k.past { color: var(--muted); }
-  .chip .k.next { color: var(--accent-2); }
   /* chips feel interactive on hover */
   .chip {
     transition: border-color .18s ease, color .18s ease, transform .18s cubic-bezier(.2,.7,.2,1), opacity .18s ease;
@@ -1092,19 +1083,16 @@
           Hi! I am Hankyeol Kim, a M.S. student in Industrial Engineering at
           Seoul National University (SNU), advised by Prof. Pilsung Kang in the
           Data Science &amp; Business Analytics Lab, and I received my B.S. in
-          Physics and Astronomy from SNU. My past work spanned
-          <span class="hl">physics-informed neural networks</span> and
-          <span class="hl">LLM</span>; I am now working on
-          <span class="hl">spatiotemporal diffusion</span> and
-          <span class="hl">visual reasoning of VLM</span>. In the long term,
-          I am pursuing <span class="hl">physical AI</span>.
+          Physics and Astronomy from SNU. My research interests span
+          <span class="hl">LLMs</span>, <span class="hl">VLMs</span>,
+          <span class="hl">generative models</span>, and
+          <span class="hl">physical AI</span>.
         </p>
         <div class="interests">
-          <span class="chip past"><span class="k past">PAST</span>Physics-Informed Neural Networks</span>
-          <span class="chip past"><span class="k past">PAST</span>LLM</span>
-          <span class="chip"><span class="k">NOW</span>Spatiotemporal Diffusion</span>
-          <span class="chip"><span class="k">NOW</span>Visual Reasoning of VLM</span>
-          <span class="chip"><span class="k next">NEXT</span>Physical AI</span>
+          <span class="chip">LLM</span>
+          <span class="chip">VLM</span>
+          <span class="chip">Generative Model</span>
+          <span class="chip">Physical AI</span>
         </div>
         <div class="cv-link">
           <a href="CV/HankyeolKim_CV.pdf" target="_blank" rel="noopener">
