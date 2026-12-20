@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+
+% ── Encoding & Fonts ──────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[tracking=true]{microtype}
+
+% ── Layout ────────────────────────────────────────────────────────────────────
+\usepackage[top=0.50in, bottom=0.50in, left=0.85in, right=0.85in]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+
+% ── Typography & Color ────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+
+% ── Color Palette (restrained, academic) ──────────────────────────────────────
+\definecolor{ink}{HTML}{1A1A1A}          % body text
+\definecolor{primary}{HTML}{1A3C5E}      % deep navy — names, titles
+\definecolor{accent}{HTML}{2E6DA4}       % links only
+\definecolor{muted}{HTML}{5B6470}        % dates, meta
+\definecolor{hairline}{HTML}{C9CED6}     % dividers
+
+\color{ink}
+
+% ── Global Typography ─────────────────────────────────────────────────────────
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.06}
+
+% Letterspaced small caps for section titles
+\newcommand{\sectitle}[1]{\textsc{\textls[90]{#1}}}
+
+% ── Section Format ────────────────────────────────────────────────────────────
+% Small caps title, then a thin rule filling the rest of the line (raised to
+% sit at mid-height of the text)
+\newcommand{\seclinefill}{%
+  \leavevmode\enspace
+  {\color{hairline}\leaders\hrule height 4.8pt depth -4.0pt\hfill}\kern0pt
+}
+\titleformat{\section}[block]
+  {\Large\bfseries\color{primary}}
+  {}
+  {0em}
+  {}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\newcommand{\cvsection}[1]{\section*{\sectitle{#1}\seclinefill}}
+
+% ── List Styles ───────────────────────────────────────────────────────────────
+\setlist[itemize,1]{
+  leftmargin=1.15em, topsep=1pt, itemsep=1pt, parsep=0pt,
+  label={\small\color{primary}\textbullet}
+}
+\setlist[itemize,2]{
+  leftmargin=1.15em, topsep=1pt, itemsep=1pt, parsep=0pt,
+  label={\footnotesize\color{muted}--}
+}
+
+% ── Helpers ───────────────────────────────────────────────────────────────────
+\newcommand{\sep}{~~\textcolor{hairline}{\rule[-0.5pt]{0.5pt}{7pt}}~~}
+
+\newcommand{\entry}[2]{%
+  \par\noindent
+  \begin{minipage}[t]{0.76\linewidth}\raggedright #1\end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.22\linewidth}\raggedleft\footnotesize\color{muted}#2\end{minipage}%
+  \par
+}
+\newcommand{\entrybody}[1]{\vspace{1pt}#1\par}
+\newcommand{\entrygap}{\vspace{4pt}}
+
+% Thin hairline divider between entries in the same section
+\newcommand{\entrydivider}{%
+  \vspace{3pt}{\color{hairline}\hrule height 0.4pt}\vspace{3pt}%
+}
+
+% Entry title + subtitle line
+\newcommand{\etitle}[1]{{\bfseries\color{primary}#1}}
+\newcommand{\esub}[1]{{\small #1}}
+\newcommand{\emeta}[1]{{\footnotesize\color{muted}#1}}
+
+% Inline role with its own date (inside itemize)
+\newcommand{\role}[2]{\textbf{#1}\hfill{\footnotesize\color{muted}#2}}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ══ HEADER ════════════════════════════════════════════════════════════════════
+\noindent
+\begin{minipage}[c]{\linewidth}
+  {\fontsize{24}{28}\selectfont\bfseries\color{primary}\textls[40]{Hankyeol Kim}}\\[5pt]
+  {\small\color{muted} M.S.\ Student, Industrial Engineering\\[0pt]
+  \footnotesize{(Ph.D. position starting in spring 2027)}\\[2pt]
+  Seoul National University}\\[4pt]
+  {\small
+    {\color{accent}\faHome}\,\href{https://uye01.github.io/}{\textcolor{accent}{Homepage}}
+    \sep
+    {\color{accent}\faEnvelope[regular]}\,\href{mailto:hankyeol@snu.ac.kr}{\textcolor{accent}{hankyeol@snu.ac.kr}}%
+    \sep
+    {\color{accent}\faGithub}\,\href{https://github.com/uye01}{\textcolor{accent}{github.com/uye01}}%
+  }
+  \\[4pt]
+  {\small
+    {\color{accent}\faLinkedin}\,\href{https://www.linkedin.com/in/hankyeol-kim-798641266/}{\textcolor{accent}{LinkedIn}}%
+    \sep
+    {\color{accent}\faGraduationCap}\,\href{https://scholar.google.com/citations?user=TeoE3EAAAAAJ}{\textcolor{accent}{Google Scholar}}
+  }
+\end{minipage}
+\vspace{6pt}\par
+{\color{primary}\hrule height 1.6pt}
+\vspace{1.5pt}
+{\color{primary}\hrule height 0.5pt}
+
+% ══ RESEARCH INTERESTS ════════════════════════════════════════════════════════
+\cvsection{Research Interests}
+
+{\small
+\begin{tabular}{@{}m{0.16\linewidth}@{}m{0.82\linewidth}@{}}
+{\color{muted}\textsc{\textls[60]{Prior}}} &
+Physics-Informed Neural Networks \sep LLM Confidence Calibration \\[2pt]
+{\color{muted}\textsc{\textls[60]{Current}}} &
+Spatiotemporal Diffusion \sep Visual Reasoning of VLM \\[2pt]
+{\color{muted}\textsc{\textls[60]{Pursuing}}} &
+Physical AI \\
+\end{tabular}
+}
+
+% ══ EDUCATION ═════════════════════════════════════════════════════════════════
+\cvsection{Education}
+
+\entry{%
+  \etitle{Seoul National University}\\[1pt]
+  \esub{M.S.\ in Industrial Engineering}\\[1pt]
+  \emeta{Advisor: Prof.\ Pilsung Kang\enspace·\enspace
+  Data Science and Business Analytics (DSBA) Lab
+  \href{https://dsba.snu.ac.kr/}{\textcolor{accent}{[homepage]}}}
+}{Mar 2025 -- Feb 2027}
+\entrygap
+\vspace{2pt}
+
+\entry{%
+  \etitle{Seoul National University}\quad\esub{B.S.\ in Physics and Astronomy}\\[1pt]
+  \emeta{Department of Physics and Astronomy}
+}{Mar 2020 -- Feb 2025}
+\vspace{2pt}
+
+\entry{%
+  \etitle{Hana Academy Seoul}\\[1pt]
+}{Mar 2017 -- Feb 2020}
+
+% ══ PUBLICATIONS ══════════════════════════════════════════════════════════════
+\cvsection{Publications}
+
+{\footnotesize\color{muted} * Equal contribution; $\dagger$ Corresponding author.}
+\vspace{2pt}
+\begin{enumerate}[leftmargin=2.0em, labelsep=0.6em,
+                  label={\small\color{muted}[\arabic*]}, itemsep=4pt]
+
+  \item {\small
+    Woojun Lee*, \textbf{Hankyeol Kim}*, Pilsung Kang$^{\dagger}$.\
+    Dynamical State-Space Diffusion for Spatiotemporal Prediction.
+    {\color{muted}\textit{ICLR 2027} (acceptance rate: 25\%).}
+    \href{https://arxiv.org/abs/2611.06652v1}{\textcolor{accent}{[Paper]}}}
+  \item {\small
+    Jaeyong Ko*, \textbf{Hankyeol Kim}*, Pilsung Kang$^{\dagger}$.\
+    Oddin: Latent Visual Reasoning in Unified Multimodal Models via Self-Distillation from Image Generation.
+    {\color{muted}\textit{LVR @ WACV 2027}.}
+    \href{https://arxiv.org/abs/2610.33062v1}{\textcolor{accent}{[Paper]}}}
+  \item {\small
+    \textbf{Hankyeol Kim}, Pilsung Kang$^{\dagger}$.\
+    Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration.
+    {\color{muted}\textit{Under review}, 2026.}
+    \href{https://arxiv.org/abs/2605.27752}{\textcolor{accent}{[Paper]}}
+    \href{https://github.com/uye01/Same-Answer-Different-Confidence}{\textcolor{accent}{[Code]}}}
+  \item {\small
+    \textbf{Hankyeol Kim}, Pilsung Kang$^{\dagger}$.\
+    naPINN: Noise-Adaptive Physics-Informed Neural Networks for Recovering Physics from Corrupted Measurement.
+    {\color{muted}\textit{Sim2Sci @ NeurIPS 2026} (acceptance rate: 42\%);
+    main conference version under review.}
+    \href{https://arxiv.org/abs/2602.02547}{\textcolor{accent}{[Paper]}}
+    \href{https://github.com/uye01/naPINN}{\textcolor{accent}{[Code]}}}
+\end{enumerate}
+
+% ══ RESEARCH PROJECTS ═════════════════════════════════════════════════════════
+\cvsection{Research Projects}
+
+\entry{%
+  \etitle{Manufacturing AI Data Value Chain Construction Project}\\[1pt]
+  \emeta{Korean Ministry of Trade, Industry and Energy (MOTIE)\enspace$\cdot$\enspace National R\&D Project}
+}{Jul 2026 -- Present}
+\entrygap
+\vspace{2pt}
+
+\entry{%
+  \etitle{Contextual Bandit--Based Policy Optimization Framework for Insurance Restructuring Strategy Selection and Combination}\\[1pt]
+  \emeta{Meritz Fire \& Marine Insurance Co., Ltd.}
+}{Apr 2026 -- Dec 2026}
+\entrygap
+
+\vspace{2pt}
+
+\entry{%
+  \etitle{Data Construction and Optimization for Training/Inference of an Information Retriever}\\[1pt]
+  \emeta{Samsung Fire \& Marine Insurance Co., Ltd.}
+}{Mar 2025 -- Mar 2026}
+\entrygap
+
+\vspace{2pt}
+ 
+\entry{%
+  \etitle{Anomalous Situation Detection Based on Individual Daily Patterns Using Location Information}\\[1pt]
+  \emeta{Electronics and Telecommunications Research Institute (ETRI)}
+}{Jul 2025 -- Nov 2025}
+\entrygap
+
+
+% ══ PROFESSIONAL EXPERIENCE ═══════════════════════════════════════════════════
+\newpage
+\vspace*{10  pt}
+\cvsection{Professional Experience}
+
+\entry{%
+  \etitle{Lunosoft Inc.}\quad\esub{Project Manager}
+}{Feb 2024 -- Nov 2024}
+\entrybody{%
+  \begin{itemize}[topsep=0pt,itemsep=0pt,parsep=0pt]
+    \item \textit{Druid Rising: Idle RPG}
+    \item \textit{2026 Trash King: Idle Tycoon}
+    \item \textit{Love Revolution: Hidden Object}
+  \end{itemize}
+}
+
+\vspace{2pt}
+
+\entrydivider
+
+\vspace{2pt}
+
+\entry{%
+  \etitle{AIARA Inc.}
+}{Dec 2022 -- Feb 2024}
+\entrybody{%
+  \begin{itemize}
+    \item \role{Project Management Team Leader}{May 2023 -- Feb 2024}
+    \item \role{Project Manager}{Dec 2022 -- Feb 2024}
+    \begin{itemize}
+      \item Samsung Electronics --- \textit{Virtual 3D Homescreen \& Memory Link}
+      \item E-MART --- Reward-based web game \textit{Emart Farm}
+      \item Megastudy Education --- Kids' content \textit{Elihigh Kids Character Room}
+      \item Megastudy Education --- \textit{Mystical AR Nature Observation}
+      \item Seoul National University Hospital --- Long-term follow-up management app
+            for childhood cancer survivors
+    \end{itemize}
+    \item \role{App Developer}{May 2023 -- Jan 2024}
+    \begin{itemize}
+      \item LUXROBO --- IoT Smart Home on-premises app
+    \end{itemize}
+  \end{itemize}
+}
+
+% ══ TEACHING & MENTORING ═════════════════════════════════════════════════════
+\cvsection{Teaching \& Mentoring}
+
+\entry{%
+  \etitle{Boost Camp Mentor}\quad\esub{Service Design, SBA SeSAC}
+}{Dec 2023 -- Mar 2024}
+
+\end{document}
