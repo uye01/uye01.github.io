@@ -47,6 +47,7 @@
     --grain-opacity: .06;
     --paper: #4763CE; --paper-bd: rgba(71,99,206,.38);  --paper-bg: rgba(71,99,206,.10);
     --code:  #CE6A6A; --code-bd:  rgba(206,106,106,.42); --code-bg:  rgba(206,106,106,.11);
+    --proj:  #2E9576; --proj-bd:  rgba(46,149,118,.40);  --proj-bg:  rgba(46,149,118,.10);
     --head: "PT Sans", Arial, sans-serif;          /* same families as jinwwo.github.io */
     --body: Roboto, Arial, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -74,6 +75,7 @@
     --grain-opacity: .09;
     --paper: #8AA0FF; --paper-bd: rgba(138,160,255,.45); --paper-bg: rgba(138,160,255,.14);
     --code:  #F08A8A; --code-bd:  rgba(240,138,138,.45); --code-bg:  rgba(240,138,138,.15);
+    --proj:  #6FD3B0; --proj-bd:  rgba(111,211,176,.45); --proj-bg:  rgba(111,211,176,.14);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -790,6 +792,8 @@
   .pub .btns a.paper:hover { color: var(--paper); border-color: var(--paper); background: var(--paper-bg); }
   .pub .btns a.code { color: var(--code); border-color: var(--code-bd); }
   .pub .btns a.code:hover { color: var(--code); border-color: var(--code); background: var(--code-bg); }
+  .pub .btns a.project { color: var(--proj); border-color: var(--proj-bd); }
+  .pub .btns a.project:hover { color: var(--proj); border-color: var(--proj); background: var(--proj-bg); }
   /* author-mark legend, first line inside the card */
   .pub-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
   .pub-legend + .pub { padding-top: 14px; }
@@ -1157,7 +1161,7 @@
           <p class="authors">Woojun Lee<sup>*</sup>, <span class="me">Hankyeol Kim</span><sup>*</sup>, Pilsung Kang<sup>&dagger;</sup></p>
           <p class="venue"><span class="nw accepted">ICLR 2027</span> <span class="nw">(acceptance rate: 25%)</span></p>
           <div class="btns">
-            <a class="paper" href="https://arxiv.org/abs/2611.06652">Paper</a>
+            <a class="project" href="https://dsba-lab.github.io/DSSD/">Project Page</a>
           </div>
           </div>
         </article>
