@@ -767,8 +767,27 @@
     font-size: 11.5px;
     color: var(--faint);
   }
-  /* accepted venue stands out from the muted "under review" text */
-  .pub .venue .accepted { color: var(--ok); font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
+  /* venue label sits in a small square-cornered box (buttons below stay pills);
+     accepted venues get the cyan --ok box, preprints a neutral one */
+  .pub .venue .vtag {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid color-mix(in srgb, var(--faint) 55%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--faint) 8%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .pub .venue .vtag.accepted {
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+    background: color-mix(in srgb, var(--ok) 10%, transparent);
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .pub .venue .vtag + .nw { margin-left: 6px; }
   /* keep each phrase whole so lines break at the "·" (venue lines, project subtitles) */
   .nw { display: inline-block; }
   .pub .btns { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -1153,13 +1172,27 @@
              Any aspect ratio works; keep the <img> width/height equal to the thumbnail's pixel size so the
              frame keeps its height while loading. A missing file leaves an empty "Figure" frame. -->
         <article class="pub has-fig">
+          <button class="pub-fig" type="button" aria-label="Enlarge figure" data-full="publication_figures/web/wsp4vla.webp">
+            <img src="publication_figures/web/wsp4vla-thumb.webp" width="480" height="221" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty'); this.parentNode.disabled = true;">
+          </button>
+          <div>
+          <h3>WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models</h3>
+          <p class="authors"><span class="me">Hankyeol Kim</span>, Jinwoo Park, Woojun Lee, Jaeik Park, Pilsung Kang<sup>&dagger;</sup></p>
+          <p class="venue"><span class="vtag">Preprint · 2026</span></p>
+          <div class="btns">
+            <a class="project" href="https://dsba-lab.github.io/WSP4VLA/">Project Page</a>
+          </div>
+          </div>
+        </article>
+
+        <article class="pub has-fig">
           <button class="pub-fig" type="button" aria-label="Enlarge figure" data-full="publication_figures/web/dssd.webp">
             <img src="publication_figures/web/dssd-thumb.webp" width="480" height="168" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty'); this.parentNode.disabled = true;">
           </button>
           <div>
           <h3>Dynamical State-Space Diffusion for Spatiotemporal Prediction</h3>
           <p class="authors">Woojun Lee<sup>*</sup>, <span class="me">Hankyeol Kim</span><sup>*</sup>, Pilsung Kang<sup>&dagger;</sup></p>
-          <p class="venue"><span class="nw accepted">ICLR 2027</span></p>
+          <p class="venue"><span class="vtag accepted">ICLR 2027</span></p>
           <div class="btns">
             <a class="project" href="https://dsba-lab.github.io/DSSD/">Project Page</a>
           </div>
@@ -1173,7 +1206,7 @@
           <div>
           <h3>Oddin: Latent Visual Reasoning in Unified Multimodal Models via Self-Distillation from Image Generation</h3>
           <p class="authors">Jaeyong Ko<sup>*</sup>, <span class="me">Hankyeol Kim</span><sup>*</sup>, Pilsung Kang<sup>&dagger;</sup></p>
-          <p class="venue"><span class="nw accepted">LVR @ WACV 2027</span></p>
+          <p class="venue"><span class="vtag accepted">LVR @ WACV 2027</span></p>
           <div class="btns">
             <a class="paper" href="https://arxiv.org/abs/2610.33062">Paper</a>
           </div>
@@ -1187,7 +1220,7 @@
           <div>
           <h3>Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration</h3>
           <p class="authors"><span class="me">Hankyeol Kim</span>, Pilsung Kang<sup>&dagger;</sup></p>
-          <p class="venue">Under review · 2026</p>
+          <p class="venue"><span class="vtag">Preprint · 2026</span></p>
           <div class="btns">
             <a class="paper" href="https://arxiv.org/abs/2605.27752">Paper</a>
             <a class="code" href="https://github.com/uye01/Same-Answer-Different-Confidence">Code</a>
@@ -1202,7 +1235,7 @@
           <div>
           <h3>naPINN: Noise-Adaptive Physics-Informed Neural Networks for Recovering Physics from Corrupted Measurement</h3>
           <p class="authors"><span class="me">Hankyeol Kim</span>, Pilsung Kang<sup>&dagger;</sup></p>
-          <p class="venue"><span class="nw"><span class="accepted">Sim2Sci @ NeurIPS 2026</span>&nbsp;·</span> <span class="nw">Main conference version under review</span></p>
+          <p class="venue"><span class="vtag accepted">Sim2Sci @ NeurIPS 2026</span> <span class="nw">Main conference version under review</span></p>
           <div class="btns">
             <a class="paper" href="https://arxiv.org/abs/2602.02547">Paper</a>
             <a class="code" href="https://github.com/uye01/naPINN">Code</a>
