@@ -945,13 +945,15 @@
   }
 </style>
 <script>
-  /* set theme before first paint to avoid a flash of the wrong theme */
+  /* set theme before first paint to avoid a flash of the wrong theme:
+     the visitor's system setting, unless they used the toggle in this session */
   (function () {
-    try {
-      var t = sessionStorage.getItem('theme');  /* session only, so every new visit opens in light */
-      if (t !== 'light' && t !== 'dark') { t = 'light'; }  /* default to light */
-      document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
+    var t = null;
+    try { t = sessionStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
 </head>
@@ -1462,9 +1464,10 @@
   window.addEventListener('load', spy);
   spy();
 
-  /* ---- light / dark toggle ---- */
+  /* ---- light / dark: follows the system setting; the toggle overrides it for this session ---- */
   var toggle = document.querySelector('.theme-toggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var sysDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function syncTheme() {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-pressed', String(dark));
@@ -1477,7 +1480,19 @@
       var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       var next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      try { sessionStorage.setItem('theme', next); } catch (e) {}
+      try {
+        /* toggled back to what the system uses: drop the override and follow the system again */
+        if (next === (sysDark && sysDark.matches ? 'dark' : 'light')) sessionStorage.removeItem('theme');
+        else sessionStorage.setItem('theme', next);
+      } catch (e) {}
+      syncTheme();
+    });
+    /* system setting changes while the page is open */
+    if (sysDark && sysDark.addEventListener) sysDark.addEventListener('change', function () {
+      var saved = null;
+      try { saved = sessionStorage.getItem('theme'); } catch (e) {}
+      if (saved === 'light' || saved === 'dark') return;
+      document.documentElement.setAttribute('data-theme', sysDark.matches ? 'dark' : 'light');
       syncTheme();
     });
   }
